@@ -19,6 +19,7 @@ on:
   push:
     branches: [master, main]
     tags: ["v*", "*-v*"]
+    paths-ignore: ["**.md"]
   pull_request:
   workflow_dispatch:
 
@@ -80,15 +81,15 @@ jobs:
             os: ubuntu-22.04
           - name: linux-aarch64
             os: ubuntu-24.04-arm
-          # Apple silicon, and Intel cross-built on the same runner (one architecture per build).
+          # Both Macs on the Intel runners: the Apple silicon ones (macos-15) are often all taken, and
+          # GitHub then cancels the job. Apple silicon is cross-built, so its tests cannot run here.
           - name: macos-arm64
-            os: macos-15
+            os: macos-15-intel
             configure: -DCMAKE_OSX_ARCHITECTURES=arm64 -DCMAKE_OSX_DEPLOYMENT_TARGET=11.0
-          - name: macos-x86_64
-            os: macos-15
-            configure: -DCMAKE_OSX_ARCHITECTURES=x86_64 -DCMAKE_OSX_DEPLOYMENT_TARGET=11.0
-            # An Intel build's tests cannot run on an Apple silicon runner without Rosetta.
             skip_tests: true
+          - name: macos-x86_64
+            os: macos-15-intel
+            configure: -DCMAKE_OSX_ARCHITECTURES=x86_64 -DCMAKE_OSX_DEPLOYMENT_TARGET=11.0
           # Android (OpenRAC's app, arm64): the runner's NDK, cross-built, no test run here.
           - name: android-arm64
             os: ubuntu-24.04
@@ -177,7 +178,8 @@ jobs:
   # download against.
   merge:
     needs: [build, scripts]
-    if: ${{ !cancelled() && !contains(needs.*.result, 'failure') }}
+    # A platform whose job was cancelled (no runner free) stops the release too: run it again.
+    if: ${{ !cancelled() && !contains(needs.*.result, 'failure') && !contains(needs.*.result, 'cancelled') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
