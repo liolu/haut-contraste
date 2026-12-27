@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Haut contraste : couleurs</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<aside aria-label="Couleurs">
+  <h1>Couleurs</h1>
+  <label class="langue">Langue <select id="langue">
+    <option value="fr">Français</option>
+    <option value="en">English</option>
+    <option value="es">Español</option>
+    <option value="de">Deutsch</option>
+    <option value="it">Italiano</option>
+  </select></label>
+  <div id="kinds"></div>
+  <button id="reset" type="button">Tout remettre en automatique</button>
+  <p id="saved" role="status"></p>
+  <p class="note">Ces couleurs valent pour les trois jeux et servent partout où le réglage du mod est sur « Automatique » (ou « Celle du visualiseur » pour les ennemis et Ratchet). En jeu, les objets changent tout de suite, le décor au prochain chargement de niveau.</p>
+</aside>
+<main>
+  <header>
+    <div role="tablist" aria-label="Vue">
+      <button role="tab" id="tab-objets" aria-selected="true" aria-controls="vue">Objets</button>
+      <button role="tab" id="tab-niveau" aria-selected="false" aria-controls="vue">Niveau</button>
+      <button role="tab" id="tab-textures" aria-selected="false" aria-controls="vue">Textures</button>
+    </div>
+    <label>Niveau <select id="level"></select></label>
+    <label id="model-box">Modèle <select id="model"></select></label>
+    <label id="group-box">Textures <select id="group">
+      <option value="terrain">Terrain</option>
+      <option value="tie">Constructions</option>
+      <option value="shrub">Végétation et petit décor</option>
+      <option value="moby">Objets et personnages</option>
+    </select></label>
+    <label>Pack gris <select id="pack">
+      <option value="sombre">Sombre</option>
+      <option value="clair">Clair</option>
+    </select></label>
+    <label class="check"><input type="checkbox" id="original"> Couleurs d'origine</label>
+  </header>
+  <section id="vue">
+    <canvas id="gl" tabindex="0" aria-label="Vue 3D. Flèches : tourner. Plus et moins : zoom."></canvas>
+    <div id="grid" hidden></div>
+    <p id="status" role="status"></p>
+    <p id="help">Glisser : tourner. Clic droit ou Maj : déplacer. Molette : zoom. Clavier : flèches, + et −.</p>
+  </section>
+</main>
+<script type="module" src="page.js"></script>
+</body>
+</html>

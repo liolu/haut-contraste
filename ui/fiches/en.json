@@ -1,0 +1,852 @@
+{
+  "format": 2,
+  "id": "haut-contraste",
+  "name": "High contrast",
+  "version": "1.2.0",
+  "author": "modding rac",
+  "description": "The high contrast mode of Rayman Legends Retold for Ratchet & Clank 1, 2 and 3: enemies, Ratchet and objects in solid colours over grey scenery (the \"High contrast\" packs, light or dark). Pick a colour for each kind of object, the walls, floors, plants and edges: here, in game (Ratchet 1 and 2: pause menu > Options > High contrast) or in the 3D viewer (Open button).",
+  "license": "GPL-3.0-or-later",
+  "api": "1.35",
+  "multiplayer": "solo",
+  "games": {
+    "rac1": [
+      "ntsc"
+    ],
+    "rac2": [
+      "ntsc"
+    ],
+    "rac3": [
+      "ntsc"
+    ]
+  },
+  "tool": {
+    "page": "ui/index.html"
+  },
+  "assets": "ui",
+  "settings": [
+    {
+      "key": "langue",
+      "name": "Language",
+      "description": "The mod's language: these settings, the in-game menu and the viewer. Automatic: the viewer's, otherwise Windows'. The launcher shows the new language once the game has been started.",
+      "type": "choice",
+      "default": "auto",
+      "choices": [
+        {
+          "value": "auto",
+          "name": "Automatic"
+        },
+        {
+          "value": "fr",
+          "name": "Français"
+        },
+        {
+          "value": "en",
+          "name": "English"
+        },
+        {
+          "value": "es",
+          "name": "Español"
+        },
+        {
+          "value": "de",
+          "name": "Deutsch"
+        },
+        {
+          "value": "it",
+          "name": "Italiano"
+        }
+      ],
+      "section": "Language"
+    },
+    {
+      "key": "contraste",
+      "name": "High contrast",
+      "type": "choice",
+      "default": "non",
+      "choices": [
+        {
+          "value": "non",
+          "name": "No"
+        },
+        {
+          "value": "pack",
+          "name": "With the grey scenery pack (recommended)"
+        },
+        {
+          "value": "clair",
+          "name": "Without a pack: light fog"
+        },
+        {
+          "value": "sombre",
+          "name": "Without a pack: dark fog"
+        }
+      ],
+      "description": "Enemies, objects and Ratchet repainted in solid colours (the ones chosen below; red and blue if none). Grey scenery: best with the \"High contrast: grey scenery\" pack (light or dark, switched on among the packs) and \"With the grey scenery pack\"; without it, a plain fog washes the scenery out (not as good: it also affects characters, but not the sky).",
+      "section": "High contrast"
+    },
+    {
+      "key": "ennemis",
+      "name": "Enemy colour",
+      "type": "choice",
+      "default": "non",
+      "choices": [
+        {
+          "value": "non",
+          "name": "No"
+        },
+        {
+          "value": "rouge",
+          "name": "Red"
+        },
+        {
+          "value": "orange",
+          "name": "Orange"
+        },
+        {
+          "value": "violet",
+          "name": "Purple"
+        },
+        {
+          "value": "blanc",
+          "name": "White"
+        },
+        {
+          "value": "jaune",
+          "name": "Yellow"
+        },
+        {
+          "value": "vert",
+          "name": "Green"
+        },
+        {
+          "value": "cyan",
+          "name": "Cyan"
+        },
+        {
+          "value": "bleu",
+          "name": "Blue"
+        },
+        {
+          "value": "rose",
+          "name": "Pink"
+        },
+        {
+          "value": "visualiseur",
+          "name": "The viewer's"
+        }
+      ],
+      "description": "A glowing outline in this colour (their shots too); in high contrast, they are painted all over.",
+      "section": "Colours"
+    },
+    {
+      "key": "ratchet",
+      "name": "Ratchet's colour",
+      "type": "choice",
+      "default": "non",
+      "choices": [
+        {
+          "value": "non",
+          "name": "No"
+        },
+        {
+          "value": "bleu",
+          "name": "Blue"
+        },
+        {
+          "value": "rose",
+          "name": "Pink"
+        },
+        {
+          "value": "vert",
+          "name": "Green"
+        },
+        {
+          "value": "rouge",
+          "name": "Red"
+        },
+        {
+          "value": "orange",
+          "name": "Orange"
+        },
+        {
+          "value": "jaune",
+          "name": "Yellow"
+        },
+        {
+          "value": "cyan",
+          "name": "Cyan"
+        },
+        {
+          "value": "violet",
+          "name": "Purple"
+        },
+        {
+          "value": "blanc",
+          "name": "White"
+        },
+        {
+          "value": "visualiseur",
+          "name": "The viewer's"
+        }
+      ],
+      "description": "A glowing outline in this colour; in high contrast, he is painted all over.",
+      "section": "Colours"
+    },
+    {
+      "key": "objets",
+      "name": "Highlight objects",
+      "type": "choice",
+      "default": "non",
+      "choices": [
+        {
+          "value": "non",
+          "name": "No"
+        },
+        {
+          "value": "oui",
+          "name": "Yes"
+        }
+      ],
+      "description": "All objects, each in its own colour (Colours section). A colour chosen there is enough to highlight that object.",
+      "section": "High contrast"
+    },
+    {
+      "key": "couleur_boulons",
+      "name": "Bolt colour",
+      "type": "choice",
+      "default": "auto",
+      "choices": [
+        {
+          "value": "auto",
+          "name": "Automatic"
+        },
+        {
+          "value": "rouge",
+          "name": "Red"
+        },
+        {
+          "value": "orange",
+          "name": "Orange"
+        },
+        {
+          "value": "jaune",
+          "name": "Yellow"
+        },
+        {
+          "value": "vert",
+          "name": "Green"
+        },
+        {
+          "value": "cyan",
+          "name": "Cyan"
+        },
+        {
+          "value": "bleu",
+          "name": "Blue"
+        },
+        {
+          "value": "violet",
+          "name": "Purple"
+        },
+        {
+          "value": "rose",
+          "name": "Pink"
+        },
+        {
+          "value": "blanc",
+          "name": "White"
+        },
+        {
+          "value": "gris",
+          "name": "Grey"
+        },
+        {
+          "value": "noir",
+          "name": "Black"
+        }
+      ],
+      "section": "Colours",
+      "description": "Automatic: the colour chosen in the viewer (Open button), otherwise yellow."
+    },
+    {
+      "key": "couleur_platine",
+      "name": "Special bolt colour",
+      "type": "choice",
+      "default": "auto",
+      "choices": [
+        {
+          "value": "auto",
+          "name": "Automatic"
+        },
+        {
+          "value": "rouge",
+          "name": "Red"
+        },
+        {
+          "value": "orange",
+          "name": "Orange"
+        },
+        {
+          "value": "jaune",
+          "name": "Yellow"
+        },
+        {
+          "value": "vert",
+          "name": "Green"
+        },
+        {
+          "value": "cyan",
+          "name": "Cyan"
+        },
+        {
+          "value": "bleu",
+          "name": "Blue"
+        },
+        {
+          "value": "violet",
+          "name": "Purple"
+        },
+        {
+          "value": "rose",
+          "name": "Pink"
+        },
+        {
+          "value": "blanc",
+          "name": "White"
+        },
+        {
+          "value": "gris",
+          "name": "Grey"
+        },
+        {
+          "value": "noir",
+          "name": "Black"
+        }
+      ],
+      "section": "Colours",
+      "description": "Gold bolt (game 1), platinum bolt (game 2), titanium bolt (game 3)."
+    },
+    {
+      "key": "couleur_caisses",
+      "name": "Crate colour",
+      "type": "choice",
+      "default": "auto",
+      "choices": [
+        {
+          "value": "auto",
+          "name": "Automatic"
+        },
+        {
+          "value": "rouge",
+          "name": "Red"
+        },
+        {
+          "value": "orange",
+          "name": "Orange"
+        },
+        {
+          "value": "jaune",
+          "name": "Yellow"
+        },
+        {
+          "value": "vert",
+          "name": "Green"
+        },
+        {
+          "value": "cyan",
+          "name": "Cyan"
+        },
+        {
+          "value": "bleu",
+          "name": "Blue"
+        },
+        {
+          "value": "violet",
+          "name": "Purple"
+        },
+        {
+          "value": "rose",
+          "name": "Pink"
+        },
+        {
+          "value": "blanc",
+          "name": "White"
+        },
+        {
+          "value": "gris",
+          "name": "Grey"
+        },
+        {
+          "value": "noir",
+          "name": "Black"
+        }
+      ],
+      "section": "Colours",
+      "description": "Automatic: yellow."
+    },
+    {
+      "key": "couleur_nanotech",
+      "name": "Nanotech colour",
+      "type": "choice",
+      "default": "auto",
+      "choices": [
+        {
+          "value": "auto",
+          "name": "Automatic"
+        },
+        {
+          "value": "rouge",
+          "name": "Red"
+        },
+        {
+          "value": "orange",
+          "name": "Orange"
+        },
+        {
+          "value": "jaune",
+          "name": "Yellow"
+        },
+        {
+          "value": "vert",
+          "name": "Green"
+        },
+        {
+          "value": "cyan",
+          "name": "Cyan"
+        },
+        {
+          "value": "bleu",
+          "name": "Blue"
+        },
+        {
+          "value": "violet",
+          "name": "Purple"
+        },
+        {
+          "value": "rose",
+          "name": "Pink"
+        },
+        {
+          "value": "blanc",
+          "name": "White"
+        },
+        {
+          "value": "gris",
+          "name": "Grey"
+        },
+        {
+          "value": "noir",
+          "name": "Black"
+        }
+      ],
+      "section": "Colours",
+      "description": "Automatic: green."
+    },
+    {
+      "key": "couleur_munitions",
+      "name": "Ammo colour",
+      "type": "choice",
+      "default": "auto",
+      "choices": [
+        {
+          "value": "auto",
+          "name": "Automatic"
+        },
+        {
+          "value": "rouge",
+          "name": "Red"
+        },
+        {
+          "value": "orange",
+          "name": "Orange"
+        },
+        {
+          "value": "jaune",
+          "name": "Yellow"
+        },
+        {
+          "value": "vert",
+          "name": "Green"
+        },
+        {
+          "value": "cyan",
+          "name": "Cyan"
+        },
+        {
+          "value": "bleu",
+          "name": "Blue"
+        },
+        {
+          "value": "violet",
+          "name": "Purple"
+        },
+        {
+          "value": "rose",
+          "name": "Pink"
+        },
+        {
+          "value": "blanc",
+          "name": "White"
+        },
+        {
+          "value": "gris",
+          "name": "Grey"
+        },
+        {
+          "value": "noir",
+          "name": "Black"
+        }
+      ],
+      "section": "Colours",
+      "description": "Automatic: blue."
+    },
+    {
+      "key": "couleur_explosifs",
+      "name": "Explosive crate colour",
+      "type": "choice",
+      "default": "auto",
+      "choices": [
+        {
+          "value": "auto",
+          "name": "Automatic"
+        },
+        {
+          "value": "rouge",
+          "name": "Red"
+        },
+        {
+          "value": "orange",
+          "name": "Orange"
+        },
+        {
+          "value": "jaune",
+          "name": "Yellow"
+        },
+        {
+          "value": "vert",
+          "name": "Green"
+        },
+        {
+          "value": "cyan",
+          "name": "Cyan"
+        },
+        {
+          "value": "bleu",
+          "name": "Blue"
+        },
+        {
+          "value": "violet",
+          "name": "Purple"
+        },
+        {
+          "value": "rose",
+          "name": "Pink"
+        },
+        {
+          "value": "blanc",
+          "name": "White"
+        },
+        {
+          "value": "gris",
+          "name": "Grey"
+        },
+        {
+          "value": "noir",
+          "name": "Black"
+        }
+      ],
+      "section": "Colours",
+      "description": "Automatic: orange."
+    },
+    {
+      "key": "couleur_allies",
+      "name": "Ally colour (Ratchet 3)",
+      "type": "choice",
+      "default": "auto",
+      "choices": [
+        {
+          "value": "auto",
+          "name": "Automatic"
+        },
+        {
+          "value": "rouge",
+          "name": "Red"
+        },
+        {
+          "value": "orange",
+          "name": "Orange"
+        },
+        {
+          "value": "jaune",
+          "name": "Yellow"
+        },
+        {
+          "value": "vert",
+          "name": "Green"
+        },
+        {
+          "value": "cyan",
+          "name": "Cyan"
+        },
+        {
+          "value": "bleu",
+          "name": "Blue"
+        },
+        {
+          "value": "violet",
+          "name": "Purple"
+        },
+        {
+          "value": "rose",
+          "name": "Pink"
+        },
+        {
+          "value": "blanc",
+          "name": "White"
+        },
+        {
+          "value": "gris",
+          "name": "Grey"
+        },
+        {
+          "value": "noir",
+          "name": "Black"
+        }
+      ],
+      "section": "Colours",
+      "description": "The Galactic Rangers and Qwark's ship. Automatic: cyan."
+    },
+    {
+      "key": "couleur_murs",
+      "name": "Wall colour",
+      "type": "choice",
+      "default": "auto",
+      "choices": [
+        {
+          "value": "auto",
+          "name": "Automatic"
+        },
+        {
+          "value": "rouge",
+          "name": "Red"
+        },
+        {
+          "value": "orange",
+          "name": "Orange"
+        },
+        {
+          "value": "jaune",
+          "name": "Yellow"
+        },
+        {
+          "value": "vert",
+          "name": "Green"
+        },
+        {
+          "value": "cyan",
+          "name": "Cyan"
+        },
+        {
+          "value": "bleu",
+          "name": "Blue"
+        },
+        {
+          "value": "violet",
+          "name": "Purple"
+        },
+        {
+          "value": "rose",
+          "name": "Pink"
+        },
+        {
+          "value": "blanc",
+          "name": "White"
+        },
+        {
+          "value": "gris",
+          "name": "Grey"
+        },
+        {
+          "value": "noir",
+          "name": "Black"
+        }
+      ],
+      "section": "Colours",
+      "description": "Automatic: light grey. With the \"High contrast: walls and edges\" pack. Changes at the next level load."
+    },
+    {
+      "key": "couleur_sols",
+      "name": "Floor colour",
+      "type": "choice",
+      "default": "auto",
+      "choices": [
+        {
+          "value": "auto",
+          "name": "Automatic"
+        },
+        {
+          "value": "rouge",
+          "name": "Red"
+        },
+        {
+          "value": "orange",
+          "name": "Orange"
+        },
+        {
+          "value": "jaune",
+          "name": "Yellow"
+        },
+        {
+          "value": "vert",
+          "name": "Green"
+        },
+        {
+          "value": "cyan",
+          "name": "Cyan"
+        },
+        {
+          "value": "bleu",
+          "name": "Blue"
+        },
+        {
+          "value": "violet",
+          "name": "Purple"
+        },
+        {
+          "value": "rose",
+          "name": "Pink"
+        },
+        {
+          "value": "blanc",
+          "name": "White"
+        },
+        {
+          "value": "gris",
+          "name": "Grey"
+        },
+        {
+          "value": "noir",
+          "name": "Black"
+        }
+      ],
+      "section": "Colours",
+      "description": "Automatic: dark grey. With the \"High contrast: walls and edges\" pack. Changes at the next level load."
+    },
+    {
+      "key": "couleur_vegetation",
+      "name": "Plant and small scenery colour",
+      "type": "choice",
+      "default": "auto",
+      "choices": [
+        {
+          "value": "auto",
+          "name": "Automatic"
+        },
+        {
+          "value": "rouge",
+          "name": "Red"
+        },
+        {
+          "value": "orange",
+          "name": "Orange"
+        },
+        {
+          "value": "jaune",
+          "name": "Yellow"
+        },
+        {
+          "value": "vert",
+          "name": "Green"
+        },
+        {
+          "value": "cyan",
+          "name": "Cyan"
+        },
+        {
+          "value": "bleu",
+          "name": "Blue"
+        },
+        {
+          "value": "violet",
+          "name": "Purple"
+        },
+        {
+          "value": "rose",
+          "name": "Pink"
+        },
+        {
+          "value": "blanc",
+          "name": "White"
+        },
+        {
+          "value": "gris",
+          "name": "Grey"
+        },
+        {
+          "value": "noir",
+          "name": "Black"
+        }
+      ],
+      "section": "Colours",
+      "description": "Railings and fences too. Automatic: grey. With the \"High contrast: walls and edges\" pack. Changes at the next level load."
+    },
+    {
+      "key": "couleur_bords",
+      "name": "Edge colour",
+      "type": "choice",
+      "default": "auto",
+      "choices": [
+        {
+          "value": "auto",
+          "name": "Automatic"
+        },
+        {
+          "value": "rouge",
+          "name": "Red"
+        },
+        {
+          "value": "orange",
+          "name": "Orange"
+        },
+        {
+          "value": "jaune",
+          "name": "Yellow"
+        },
+        {
+          "value": "vert",
+          "name": "Green"
+        },
+        {
+          "value": "cyan",
+          "name": "Cyan"
+        },
+        {
+          "value": "bleu",
+          "name": "Blue"
+        },
+        {
+          "value": "violet",
+          "name": "Purple"
+        },
+        {
+          "value": "rose",
+          "name": "Pink"
+        },
+        {
+          "value": "blanc",
+          "name": "White"
+        },
+        {
+          "value": "gris",
+          "name": "Grey"
+        },
+        {
+          "value": "noir",
+          "name": "Black"
+        }
+      ],
+      "section": "Colours",
+      "description": "Edges you can fall from. Automatic: pink. With the \"High contrast: walls and edges\" pack. Changes at the next level load."
+    }
+  ]
+}

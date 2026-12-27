@@ -1,0 +1,15 @@
+/build/
+/dist/
+/.sdk/
+__pycache__/
+.DS_Store
+
+# Faits a partir des niveaux du jeu : jamais dans le depot (make_pack.py, make_bords.py et make_ui.py les refont).
+/contraste/packs/
+/contraste/dist/
+/ui/*/bords/
+
+# Captures de travail : le README n'en montre que deux.
+/contraste/apercu-*.png
+!/contraste/apercu-trois-jeux.png
+!/contraste/apercu-visualiseur.png

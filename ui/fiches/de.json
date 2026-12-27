@@ -1,0 +1,852 @@
+{
+  "format": 2,
+  "id": "haut-contraste",
+  "name": "Hoher Kontrast",
+  "version": "1.2.0",
+  "author": "modding rac",
+  "description": "Der Modus mit hohem Kontrast aus Rayman Legends Retold für Ratchet & Clank 1, 2 und 3: Gegner, Ratchet und Objekte in kräftigen Farben vor grauer Umgebung (Packs „Hoher Kontrast“, hell oder dunkel). Eine Farbe nach Wahl für jede Objektart, Wände, Böden, Pflanzen und Kanten: hier, im Spiel (Ratchet 1 und 2: Pausemenü > Options > Hoher Kontrast) oder in der 3D-Ansicht (Knopf Open).",
+  "license": "GPL-3.0-or-later",
+  "api": "1.35",
+  "multiplayer": "solo",
+  "games": {
+    "rac1": [
+      "ntsc"
+    ],
+    "rac2": [
+      "ntsc"
+    ],
+    "rac3": [
+      "ntsc"
+    ]
+  },
+  "tool": {
+    "page": "ui/index.html"
+  },
+  "assets": "ui",
+  "settings": [
+    {
+      "key": "langue",
+      "name": "Sprache / Language",
+      "description": "Die Sprache des Mods: diese Einstellungen, das Menü im Spiel und die Ansicht. Automatisch: die der Ansicht, sonst die von Windows. Der Launcher zeigt die neue Sprache nach einem Start des Spiels.",
+      "type": "choice",
+      "default": "auto",
+      "choices": [
+        {
+          "value": "auto",
+          "name": "Automatisch"
+        },
+        {
+          "value": "fr",
+          "name": "Français"
+        },
+        {
+          "value": "en",
+          "name": "English"
+        },
+        {
+          "value": "es",
+          "name": "Español"
+        },
+        {
+          "value": "de",
+          "name": "Deutsch"
+        },
+        {
+          "value": "it",
+          "name": "Italiano"
+        }
+      ],
+      "section": "Sprache"
+    },
+    {
+      "key": "contraste",
+      "name": "Hoher Kontrast",
+      "type": "choice",
+      "default": "non",
+      "choices": [
+        {
+          "value": "non",
+          "name": "Nein"
+        },
+        {
+          "value": "pack",
+          "name": "Mit dem grauen Pack (empfohlen)"
+        },
+        {
+          "value": "clair",
+          "name": "Ohne Pack: heller Nebel"
+        },
+        {
+          "value": "sombre",
+          "name": "Ohne Pack: dunkler Nebel"
+        }
+      ],
+      "description": "Gegner, Objekte und Ratchet in kräftigen Farben (die unten gewählten; sonst Rot und Blau). Graue Umgebung: am besten mit dem Pack „Hoher Kontrast: graue Umgebung“ (hell oder dunkel, bei den Packs einschalten) und „Mit dem grauen Pack“; ohne Pack bleicht ein gleichmäßiger Nebel die Umgebung aus (schlechter: er trifft auch Figuren, aber nicht den Himmel).",
+      "section": "Hoher Kontrast"
+    },
+    {
+      "key": "ennemis",
+      "name": "Farbe der Gegner",
+      "type": "choice",
+      "default": "non",
+      "choices": [
+        {
+          "value": "non",
+          "name": "Nein"
+        },
+        {
+          "value": "rouge",
+          "name": "Rot"
+        },
+        {
+          "value": "orange",
+          "name": "Orange"
+        },
+        {
+          "value": "violet",
+          "name": "Violett"
+        },
+        {
+          "value": "blanc",
+          "name": "Weiß"
+        },
+        {
+          "value": "jaune",
+          "name": "Gelb"
+        },
+        {
+          "value": "vert",
+          "name": "Grün"
+        },
+        {
+          "value": "cyan",
+          "name": "Cyan"
+        },
+        {
+          "value": "bleu",
+          "name": "Blau"
+        },
+        {
+          "value": "rose",
+          "name": "Rosa"
+        },
+        {
+          "value": "visualiseur",
+          "name": "Die der Ansicht"
+        }
+      ],
+      "description": "Ein leuchtender Umriss in dieser Farbe (auch ihre Schüsse); bei hohem Kontrast werden sie ganz bemalt.",
+      "section": "Farben"
+    },
+    {
+      "key": "ratchet",
+      "name": "Farbe von Ratchet",
+      "type": "choice",
+      "default": "non",
+      "choices": [
+        {
+          "value": "non",
+          "name": "Nein"
+        },
+        {
+          "value": "bleu",
+          "name": "Blau"
+        },
+        {
+          "value": "rose",
+          "name": "Rosa"
+        },
+        {
+          "value": "vert",
+          "name": "Grün"
+        },
+        {
+          "value": "rouge",
+          "name": "Rot"
+        },
+        {
+          "value": "orange",
+          "name": "Orange"
+        },
+        {
+          "value": "jaune",
+          "name": "Gelb"
+        },
+        {
+          "value": "cyan",
+          "name": "Cyan"
+        },
+        {
+          "value": "violet",
+          "name": "Violett"
+        },
+        {
+          "value": "blanc",
+          "name": "Weiß"
+        },
+        {
+          "value": "visualiseur",
+          "name": "Die der Ansicht"
+        }
+      ],
+      "description": "Ein leuchtender Umriss in dieser Farbe; bei hohem Kontrast wird er ganz bemalt.",
+      "section": "Farben"
+    },
+    {
+      "key": "objets",
+      "name": "Objekte hervorheben",
+      "type": "choice",
+      "default": "non",
+      "choices": [
+        {
+          "value": "non",
+          "name": "Nein"
+        },
+        {
+          "value": "oui",
+          "name": "Ja"
+        }
+      ],
+      "description": "Alle Objekte, jedes in seiner Farbe (Abschnitt Farben). Eine dort gewählte Farbe genügt, um das Objekt hervorzuheben.",
+      "section": "Hoher Kontrast"
+    },
+    {
+      "key": "couleur_boulons",
+      "name": "Farbe der Bolts",
+      "type": "choice",
+      "default": "auto",
+      "choices": [
+        {
+          "value": "auto",
+          "name": "Automatisch"
+        },
+        {
+          "value": "rouge",
+          "name": "Rot"
+        },
+        {
+          "value": "orange",
+          "name": "Orange"
+        },
+        {
+          "value": "jaune",
+          "name": "Gelb"
+        },
+        {
+          "value": "vert",
+          "name": "Grün"
+        },
+        {
+          "value": "cyan",
+          "name": "Cyan"
+        },
+        {
+          "value": "bleu",
+          "name": "Blau"
+        },
+        {
+          "value": "violet",
+          "name": "Violett"
+        },
+        {
+          "value": "rose",
+          "name": "Rosa"
+        },
+        {
+          "value": "blanc",
+          "name": "Weiß"
+        },
+        {
+          "value": "gris",
+          "name": "Grau"
+        },
+        {
+          "value": "noir",
+          "name": "Schwarz"
+        }
+      ],
+      "section": "Farben",
+      "description": "Automatisch: die in der Ansicht gewählte Farbe (Knopf Open), sonst Gelb."
+    },
+    {
+      "key": "couleur_platine",
+      "name": "Farbe des besonderen Bolts",
+      "type": "choice",
+      "default": "auto",
+      "choices": [
+        {
+          "value": "auto",
+          "name": "Automatisch"
+        },
+        {
+          "value": "rouge",
+          "name": "Rot"
+        },
+        {
+          "value": "orange",
+          "name": "Orange"
+        },
+        {
+          "value": "jaune",
+          "name": "Gelb"
+        },
+        {
+          "value": "vert",
+          "name": "Grün"
+        },
+        {
+          "value": "cyan",
+          "name": "Cyan"
+        },
+        {
+          "value": "bleu",
+          "name": "Blau"
+        },
+        {
+          "value": "violet",
+          "name": "Violett"
+        },
+        {
+          "value": "rose",
+          "name": "Rosa"
+        },
+        {
+          "value": "blanc",
+          "name": "Weiß"
+        },
+        {
+          "value": "gris",
+          "name": "Grau"
+        },
+        {
+          "value": "noir",
+          "name": "Schwarz"
+        }
+      ],
+      "section": "Farben",
+      "description": "Goldbolt (Spiel 1), Platinbolt (Spiel 2), Titanbolt (Spiel 3)."
+    },
+    {
+      "key": "couleur_caisses",
+      "name": "Farbe der Kisten",
+      "type": "choice",
+      "default": "auto",
+      "choices": [
+        {
+          "value": "auto",
+          "name": "Automatisch"
+        },
+        {
+          "value": "rouge",
+          "name": "Rot"
+        },
+        {
+          "value": "orange",
+          "name": "Orange"
+        },
+        {
+          "value": "jaune",
+          "name": "Gelb"
+        },
+        {
+          "value": "vert",
+          "name": "Grün"
+        },
+        {
+          "value": "cyan",
+          "name": "Cyan"
+        },
+        {
+          "value": "bleu",
+          "name": "Blau"
+        },
+        {
+          "value": "violet",
+          "name": "Violett"
+        },
+        {
+          "value": "rose",
+          "name": "Rosa"
+        },
+        {
+          "value": "blanc",
+          "name": "Weiß"
+        },
+        {
+          "value": "gris",
+          "name": "Grau"
+        },
+        {
+          "value": "noir",
+          "name": "Schwarz"
+        }
+      ],
+      "section": "Farben",
+      "description": "Automatisch: Gelb."
+    },
+    {
+      "key": "couleur_nanotech",
+      "name": "Farbe der Nanotech",
+      "type": "choice",
+      "default": "auto",
+      "choices": [
+        {
+          "value": "auto",
+          "name": "Automatisch"
+        },
+        {
+          "value": "rouge",
+          "name": "Rot"
+        },
+        {
+          "value": "orange",
+          "name": "Orange"
+        },
+        {
+          "value": "jaune",
+          "name": "Gelb"
+        },
+        {
+          "value": "vert",
+          "name": "Grün"
+        },
+        {
+          "value": "cyan",
+          "name": "Cyan"
+        },
+        {
+          "value": "bleu",
+          "name": "Blau"
+        },
+        {
+          "value": "violet",
+          "name": "Violett"
+        },
+        {
+          "value": "rose",
+          "name": "Rosa"
+        },
+        {
+          "value": "blanc",
+          "name": "Weiß"
+        },
+        {
+          "value": "gris",
+          "name": "Grau"
+        },
+        {
+          "value": "noir",
+          "name": "Schwarz"
+        }
+      ],
+      "section": "Farben",
+      "description": "Automatisch: Grün."
+    },
+    {
+      "key": "couleur_munitions",
+      "name": "Farbe der Munition",
+      "type": "choice",
+      "default": "auto",
+      "choices": [
+        {
+          "value": "auto",
+          "name": "Automatisch"
+        },
+        {
+          "value": "rouge",
+          "name": "Rot"
+        },
+        {
+          "value": "orange",
+          "name": "Orange"
+        },
+        {
+          "value": "jaune",
+          "name": "Gelb"
+        },
+        {
+          "value": "vert",
+          "name": "Grün"
+        },
+        {
+          "value": "cyan",
+          "name": "Cyan"
+        },
+        {
+          "value": "bleu",
+          "name": "Blau"
+        },
+        {
+          "value": "violet",
+          "name": "Violett"
+        },
+        {
+          "value": "rose",
+          "name": "Rosa"
+        },
+        {
+          "value": "blanc",
+          "name": "Weiß"
+        },
+        {
+          "value": "gris",
+          "name": "Grau"
+        },
+        {
+          "value": "noir",
+          "name": "Schwarz"
+        }
+      ],
+      "section": "Farben",
+      "description": "Automatisch: Blau."
+    },
+    {
+      "key": "couleur_explosifs",
+      "name": "Farbe der Sprengkisten",
+      "type": "choice",
+      "default": "auto",
+      "choices": [
+        {
+          "value": "auto",
+          "name": "Automatisch"
+        },
+        {
+          "value": "rouge",
+          "name": "Rot"
+        },
+        {
+          "value": "orange",
+          "name": "Orange"
+        },
+        {
+          "value": "jaune",
+          "name": "Gelb"
+        },
+        {
+          "value": "vert",
+          "name": "Grün"
+        },
+        {
+          "value": "cyan",
+          "name": "Cyan"
+        },
+        {
+          "value": "bleu",
+          "name": "Blau"
+        },
+        {
+          "value": "violet",
+          "name": "Violett"
+        },
+        {
+          "value": "rose",
+          "name": "Rosa"
+        },
+        {
+          "value": "blanc",
+          "name": "Weiß"
+        },
+        {
+          "value": "gris",
+          "name": "Grau"
+        },
+        {
+          "value": "noir",
+          "name": "Schwarz"
+        }
+      ],
+      "section": "Farben",
+      "description": "Automatisch: Orange."
+    },
+    {
+      "key": "couleur_allies",
+      "name": "Farbe der Verbündeten (Ratchet 3)",
+      "type": "choice",
+      "default": "auto",
+      "choices": [
+        {
+          "value": "auto",
+          "name": "Automatisch"
+        },
+        {
+          "value": "rouge",
+          "name": "Rot"
+        },
+        {
+          "value": "orange",
+          "name": "Orange"
+        },
+        {
+          "value": "jaune",
+          "name": "Gelb"
+        },
+        {
+          "value": "vert",
+          "name": "Grün"
+        },
+        {
+          "value": "cyan",
+          "name": "Cyan"
+        },
+        {
+          "value": "bleu",
+          "name": "Blau"
+        },
+        {
+          "value": "violet",
+          "name": "Violett"
+        },
+        {
+          "value": "rose",
+          "name": "Rosa"
+        },
+        {
+          "value": "blanc",
+          "name": "Weiß"
+        },
+        {
+          "value": "gris",
+          "name": "Grau"
+        },
+        {
+          "value": "noir",
+          "name": "Schwarz"
+        }
+      ],
+      "section": "Farben",
+      "description": "Die Ranger und das Schiff von Qwark. Automatisch: Cyan."
+    },
+    {
+      "key": "couleur_murs",
+      "name": "Farbe der Wände",
+      "type": "choice",
+      "default": "auto",
+      "choices": [
+        {
+          "value": "auto",
+          "name": "Automatisch"
+        },
+        {
+          "value": "rouge",
+          "name": "Rot"
+        },
+        {
+          "value": "orange",
+          "name": "Orange"
+        },
+        {
+          "value": "jaune",
+          "name": "Gelb"
+        },
+        {
+          "value": "vert",
+          "name": "Grün"
+        },
+        {
+          "value": "cyan",
+          "name": "Cyan"
+        },
+        {
+          "value": "bleu",
+          "name": "Blau"
+        },
+        {
+          "value": "violet",
+          "name": "Violett"
+        },
+        {
+          "value": "rose",
+          "name": "Rosa"
+        },
+        {
+          "value": "blanc",
+          "name": "Weiß"
+        },
+        {
+          "value": "gris",
+          "name": "Grau"
+        },
+        {
+          "value": "noir",
+          "name": "Schwarz"
+        }
+      ],
+      "section": "Farben",
+      "description": "Automatisch: Hellgrau. Mit dem Pack „Hoher Kontrast: Wände und Kanten“. Ändert sich beim nächsten Laden eines Levels."
+    },
+    {
+      "key": "couleur_sols",
+      "name": "Farbe der Böden",
+      "type": "choice",
+      "default": "auto",
+      "choices": [
+        {
+          "value": "auto",
+          "name": "Automatisch"
+        },
+        {
+          "value": "rouge",
+          "name": "Rot"
+        },
+        {
+          "value": "orange",
+          "name": "Orange"
+        },
+        {
+          "value": "jaune",
+          "name": "Gelb"
+        },
+        {
+          "value": "vert",
+          "name": "Grün"
+        },
+        {
+          "value": "cyan",
+          "name": "Cyan"
+        },
+        {
+          "value": "bleu",
+          "name": "Blau"
+        },
+        {
+          "value": "violet",
+          "name": "Violett"
+        },
+        {
+          "value": "rose",
+          "name": "Rosa"
+        },
+        {
+          "value": "blanc",
+          "name": "Weiß"
+        },
+        {
+          "value": "gris",
+          "name": "Grau"
+        },
+        {
+          "value": "noir",
+          "name": "Schwarz"
+        }
+      ],
+      "section": "Farben",
+      "description": "Automatisch: Dunkelgrau. Mit dem Pack „Hoher Kontrast: Wände und Kanten“. Ändert sich beim nächsten Laden eines Levels."
+    },
+    {
+      "key": "couleur_vegetation",
+      "name": "Farbe der Pflanzen und Kleinteile",
+      "type": "choice",
+      "default": "auto",
+      "choices": [
+        {
+          "value": "auto",
+          "name": "Automatisch"
+        },
+        {
+          "value": "rouge",
+          "name": "Rot"
+        },
+        {
+          "value": "orange",
+          "name": "Orange"
+        },
+        {
+          "value": "jaune",
+          "name": "Gelb"
+        },
+        {
+          "value": "vert",
+          "name": "Grün"
+        },
+        {
+          "value": "cyan",
+          "name": "Cyan"
+        },
+        {
+          "value": "bleu",
+          "name": "Blau"
+        },
+        {
+          "value": "violet",
+          "name": "Violett"
+        },
+        {
+          "value": "rose",
+          "name": "Rosa"
+        },
+        {
+          "value": "blanc",
+          "name": "Weiß"
+        },
+        {
+          "value": "gris",
+          "name": "Grau"
+        },
+        {
+          "value": "noir",
+          "name": "Schwarz"
+        }
+      ],
+      "section": "Farben",
+      "description": "Auch Geländer und Zäune. Automatisch: Grau. Mit dem Pack „Hoher Kontrast: Wände und Kanten“. Ändert sich beim nächsten Laden eines Levels."
+    },
+    {
+      "key": "couleur_bords",
+      "name": "Farbe der Kanten",
+      "type": "choice",
+      "default": "auto",
+      "choices": [
+        {
+          "value": "auto",
+          "name": "Automatisch"
+        },
+        {
+          "value": "rouge",
+          "name": "Rot"
+        },
+        {
+          "value": "orange",
+          "name": "Orange"
+        },
+        {
+          "value": "jaune",
+          "name": "Gelb"
+        },
+        {
+          "value": "vert",
+          "name": "Grün"
+        },
+        {
+          "value": "cyan",
+          "name": "Cyan"
+        },
+        {
+          "value": "bleu",
+          "name": "Blau"
+        },
+        {
+          "value": "violet",
+          "name": "Violett"
+        },
+        {
+          "value": "rose",
+          "name": "Rosa"
+        },
+        {
+          "value": "blanc",
+          "name": "Weiß"
+        },
+        {
+          "value": "gris",
+          "name": "Grau"
+        },
+        {
+          "value": "noir",
+          "name": "Schwarz"
+        }
+      ],
+      "section": "Farben",
+      "description": "Kanten, von denen man fallen kann. Automatisch: Rosa. Mit dem Pack „Hoher Kontrast: Wände und Kanten“. Ändert sich beim nächsten Laden eines Levels."
+    }
+  ]
+}

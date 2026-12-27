@@ -1,0 +1,852 @@
+{
+  "format": 2,
+  "id": "haut-contraste",
+  "name": "Alto contrasto",
+  "version": "1.2.0",
+  "author": "modding rac",
+  "description": "La modalità ad alto contrasto di Rayman Legends Retold per Ratchet & Clank 1, 2 e 3: nemici, Ratchet e oggetti in colori pieni su uno scenario grigio (pack «Alto contrasto», chiaro o scuro). Un colore a scelta per ogni tipo di oggetto, i muri, i pavimenti, le piante e i bordi: qui, nel gioco (Ratchet 1 e 2: menu di pausa > Options > Alto contrasto) o nel visualizzatore 3D (pulsante Open).",
+  "license": "GPL-3.0-or-later",
+  "api": "1.35",
+  "multiplayer": "solo",
+  "games": {
+    "rac1": [
+      "ntsc"
+    ],
+    "rac2": [
+      "ntsc"
+    ],
+    "rac3": [
+      "ntsc"
+    ]
+  },
+  "tool": {
+    "page": "ui/index.html"
+  },
+  "assets": "ui",
+  "settings": [
+    {
+      "key": "langue",
+      "name": "Lingua / Language",
+      "description": "La lingua del mod: queste impostazioni, il menu nel gioco e il visualizzatore. Automatica: quella del visualizzatore, altrimenti quella di Windows. Il launcher mostra la nuova lingua dopo un avvio del gioco.",
+      "type": "choice",
+      "default": "auto",
+      "choices": [
+        {
+          "value": "auto",
+          "name": "Automatico"
+        },
+        {
+          "value": "fr",
+          "name": "Français"
+        },
+        {
+          "value": "en",
+          "name": "English"
+        },
+        {
+          "value": "es",
+          "name": "Español"
+        },
+        {
+          "value": "de",
+          "name": "Deutsch"
+        },
+        {
+          "value": "it",
+          "name": "Italiano"
+        }
+      ],
+      "section": "Lingua"
+    },
+    {
+      "key": "contraste",
+      "name": "Alto contrasto",
+      "type": "choice",
+      "default": "non",
+      "choices": [
+        {
+          "value": "non",
+          "name": "No"
+        },
+        {
+          "value": "pack",
+          "name": "Con il pack scenario grigio (consigliato)"
+        },
+        {
+          "value": "clair",
+          "name": "Senza pack: nebbia chiara"
+        },
+        {
+          "value": "sombre",
+          "name": "Senza pack: nebbia scura"
+        }
+      ],
+      "description": "Nemici, oggetti e Ratchet ridipinti in colori pieni (quelli scelti sotto; rosso e blu se nessuno). Scenario grigio: il meglio è il pack «Alto contrasto: scenario grigio» (chiaro o scuro, da attivare tra i pack) con «Con il pack scenario grigio»; senza, una nebbia uniforme sbiadisce lo scenario (peggio: tocca anche i personaggi, ma non il cielo).",
+      "section": "Alto contrasto"
+    },
+    {
+      "key": "ennemis",
+      "name": "Colore dei nemici",
+      "type": "choice",
+      "default": "non",
+      "choices": [
+        {
+          "value": "non",
+          "name": "No"
+        },
+        {
+          "value": "rouge",
+          "name": "Rosso"
+        },
+        {
+          "value": "orange",
+          "name": "Arancione"
+        },
+        {
+          "value": "violet",
+          "name": "Viola"
+        },
+        {
+          "value": "blanc",
+          "name": "Bianco"
+        },
+        {
+          "value": "jaune",
+          "name": "Giallo"
+        },
+        {
+          "value": "vert",
+          "name": "Verde"
+        },
+        {
+          "value": "cyan",
+          "name": "Ciano"
+        },
+        {
+          "value": "bleu",
+          "name": "Blu"
+        },
+        {
+          "value": "rose",
+          "name": "Rosa"
+        },
+        {
+          "value": "visualiseur",
+          "name": "Quello del visualizzatore"
+        }
+      ],
+      "description": "Un contorno luminoso di questo colore (anche i loro colpi); in alto contrasto sono dipinti per intero.",
+      "section": "Colori"
+    },
+    {
+      "key": "ratchet",
+      "name": "Colore di Ratchet",
+      "type": "choice",
+      "default": "non",
+      "choices": [
+        {
+          "value": "non",
+          "name": "No"
+        },
+        {
+          "value": "bleu",
+          "name": "Blu"
+        },
+        {
+          "value": "rose",
+          "name": "Rosa"
+        },
+        {
+          "value": "vert",
+          "name": "Verde"
+        },
+        {
+          "value": "rouge",
+          "name": "Rosso"
+        },
+        {
+          "value": "orange",
+          "name": "Arancione"
+        },
+        {
+          "value": "jaune",
+          "name": "Giallo"
+        },
+        {
+          "value": "cyan",
+          "name": "Ciano"
+        },
+        {
+          "value": "violet",
+          "name": "Viola"
+        },
+        {
+          "value": "blanc",
+          "name": "Bianco"
+        },
+        {
+          "value": "visualiseur",
+          "name": "Quello del visualizzatore"
+        }
+      ],
+      "description": "Un contorno luminoso di questo colore; in alto contrasto è dipinto per intero.",
+      "section": "Colori"
+    },
+    {
+      "key": "objets",
+      "name": "Evidenzia oggetti",
+      "type": "choice",
+      "default": "non",
+      "choices": [
+        {
+          "value": "non",
+          "name": "No"
+        },
+        {
+          "value": "oui",
+          "name": "Sì"
+        }
+      ],
+      "description": "Tutti gli oggetti, ognuno nel suo colore (sezione Colori). Basta scegliere lì un colore per evidenziare quell'oggetto.",
+      "section": "Alto contrasto"
+    },
+    {
+      "key": "couleur_boulons",
+      "name": "Colore dei bolt",
+      "type": "choice",
+      "default": "auto",
+      "choices": [
+        {
+          "value": "auto",
+          "name": "Automatico"
+        },
+        {
+          "value": "rouge",
+          "name": "Rosso"
+        },
+        {
+          "value": "orange",
+          "name": "Arancione"
+        },
+        {
+          "value": "jaune",
+          "name": "Giallo"
+        },
+        {
+          "value": "vert",
+          "name": "Verde"
+        },
+        {
+          "value": "cyan",
+          "name": "Ciano"
+        },
+        {
+          "value": "bleu",
+          "name": "Blu"
+        },
+        {
+          "value": "violet",
+          "name": "Viola"
+        },
+        {
+          "value": "rose",
+          "name": "Rosa"
+        },
+        {
+          "value": "blanc",
+          "name": "Bianco"
+        },
+        {
+          "value": "gris",
+          "name": "Grigio"
+        },
+        {
+          "value": "noir",
+          "name": "Nero"
+        }
+      ],
+      "section": "Colori",
+      "description": "Automatico: il colore scelto nel visualizzatore (pulsante Open), altrimenti giallo."
+    },
+    {
+      "key": "couleur_platine",
+      "name": "Colore del bolt speciale",
+      "type": "choice",
+      "default": "auto",
+      "choices": [
+        {
+          "value": "auto",
+          "name": "Automatico"
+        },
+        {
+          "value": "rouge",
+          "name": "Rosso"
+        },
+        {
+          "value": "orange",
+          "name": "Arancione"
+        },
+        {
+          "value": "jaune",
+          "name": "Giallo"
+        },
+        {
+          "value": "vert",
+          "name": "Verde"
+        },
+        {
+          "value": "cyan",
+          "name": "Ciano"
+        },
+        {
+          "value": "bleu",
+          "name": "Blu"
+        },
+        {
+          "value": "violet",
+          "name": "Viola"
+        },
+        {
+          "value": "rose",
+          "name": "Rosa"
+        },
+        {
+          "value": "blanc",
+          "name": "Bianco"
+        },
+        {
+          "value": "gris",
+          "name": "Grigio"
+        },
+        {
+          "value": "noir",
+          "name": "Nero"
+        }
+      ],
+      "section": "Colori",
+      "description": "Bolt d'oro (gioco 1), di platino (gioco 2), di titanio (gioco 3)."
+    },
+    {
+      "key": "couleur_caisses",
+      "name": "Colore delle casse",
+      "type": "choice",
+      "default": "auto",
+      "choices": [
+        {
+          "value": "auto",
+          "name": "Automatico"
+        },
+        {
+          "value": "rouge",
+          "name": "Rosso"
+        },
+        {
+          "value": "orange",
+          "name": "Arancione"
+        },
+        {
+          "value": "jaune",
+          "name": "Giallo"
+        },
+        {
+          "value": "vert",
+          "name": "Verde"
+        },
+        {
+          "value": "cyan",
+          "name": "Ciano"
+        },
+        {
+          "value": "bleu",
+          "name": "Blu"
+        },
+        {
+          "value": "violet",
+          "name": "Viola"
+        },
+        {
+          "value": "rose",
+          "name": "Rosa"
+        },
+        {
+          "value": "blanc",
+          "name": "Bianco"
+        },
+        {
+          "value": "gris",
+          "name": "Grigio"
+        },
+        {
+          "value": "noir",
+          "name": "Nero"
+        }
+      ],
+      "section": "Colori",
+      "description": "Automatico: giallo."
+    },
+    {
+      "key": "couleur_nanotech",
+      "name": "Colore della nanotech",
+      "type": "choice",
+      "default": "auto",
+      "choices": [
+        {
+          "value": "auto",
+          "name": "Automatico"
+        },
+        {
+          "value": "rouge",
+          "name": "Rosso"
+        },
+        {
+          "value": "orange",
+          "name": "Arancione"
+        },
+        {
+          "value": "jaune",
+          "name": "Giallo"
+        },
+        {
+          "value": "vert",
+          "name": "Verde"
+        },
+        {
+          "value": "cyan",
+          "name": "Ciano"
+        },
+        {
+          "value": "bleu",
+          "name": "Blu"
+        },
+        {
+          "value": "violet",
+          "name": "Viola"
+        },
+        {
+          "value": "rose",
+          "name": "Rosa"
+        },
+        {
+          "value": "blanc",
+          "name": "Bianco"
+        },
+        {
+          "value": "gris",
+          "name": "Grigio"
+        },
+        {
+          "value": "noir",
+          "name": "Nero"
+        }
+      ],
+      "section": "Colori",
+      "description": "Automatico: verde."
+    },
+    {
+      "key": "couleur_munitions",
+      "name": "Colore delle munizioni",
+      "type": "choice",
+      "default": "auto",
+      "choices": [
+        {
+          "value": "auto",
+          "name": "Automatico"
+        },
+        {
+          "value": "rouge",
+          "name": "Rosso"
+        },
+        {
+          "value": "orange",
+          "name": "Arancione"
+        },
+        {
+          "value": "jaune",
+          "name": "Giallo"
+        },
+        {
+          "value": "vert",
+          "name": "Verde"
+        },
+        {
+          "value": "cyan",
+          "name": "Ciano"
+        },
+        {
+          "value": "bleu",
+          "name": "Blu"
+        },
+        {
+          "value": "violet",
+          "name": "Viola"
+        },
+        {
+          "value": "rose",
+          "name": "Rosa"
+        },
+        {
+          "value": "blanc",
+          "name": "Bianco"
+        },
+        {
+          "value": "gris",
+          "name": "Grigio"
+        },
+        {
+          "value": "noir",
+          "name": "Nero"
+        }
+      ],
+      "section": "Colori",
+      "description": "Automatico: blu."
+    },
+    {
+      "key": "couleur_explosifs",
+      "name": "Colore delle casse esplosive",
+      "type": "choice",
+      "default": "auto",
+      "choices": [
+        {
+          "value": "auto",
+          "name": "Automatico"
+        },
+        {
+          "value": "rouge",
+          "name": "Rosso"
+        },
+        {
+          "value": "orange",
+          "name": "Arancione"
+        },
+        {
+          "value": "jaune",
+          "name": "Giallo"
+        },
+        {
+          "value": "vert",
+          "name": "Verde"
+        },
+        {
+          "value": "cyan",
+          "name": "Ciano"
+        },
+        {
+          "value": "bleu",
+          "name": "Blu"
+        },
+        {
+          "value": "violet",
+          "name": "Viola"
+        },
+        {
+          "value": "rose",
+          "name": "Rosa"
+        },
+        {
+          "value": "blanc",
+          "name": "Bianco"
+        },
+        {
+          "value": "gris",
+          "name": "Grigio"
+        },
+        {
+          "value": "noir",
+          "name": "Nero"
+        }
+      ],
+      "section": "Colori",
+      "description": "Automatico: arancione."
+    },
+    {
+      "key": "couleur_allies",
+      "name": "Colore degli alleati (Ratchet 3)",
+      "type": "choice",
+      "default": "auto",
+      "choices": [
+        {
+          "value": "auto",
+          "name": "Automatico"
+        },
+        {
+          "value": "rouge",
+          "name": "Rosso"
+        },
+        {
+          "value": "orange",
+          "name": "Arancione"
+        },
+        {
+          "value": "jaune",
+          "name": "Giallo"
+        },
+        {
+          "value": "vert",
+          "name": "Verde"
+        },
+        {
+          "value": "cyan",
+          "name": "Ciano"
+        },
+        {
+          "value": "bleu",
+          "name": "Blu"
+        },
+        {
+          "value": "violet",
+          "name": "Viola"
+        },
+        {
+          "value": "rose",
+          "name": "Rosa"
+        },
+        {
+          "value": "blanc",
+          "name": "Bianco"
+        },
+        {
+          "value": "gris",
+          "name": "Grigio"
+        },
+        {
+          "value": "noir",
+          "name": "Nero"
+        }
+      ],
+      "section": "Colori",
+      "description": "I ranger e la nave di Qwark. Automatico: ciano."
+    },
+    {
+      "key": "couleur_murs",
+      "name": "Colore dei muri",
+      "type": "choice",
+      "default": "auto",
+      "choices": [
+        {
+          "value": "auto",
+          "name": "Automatico"
+        },
+        {
+          "value": "rouge",
+          "name": "Rosso"
+        },
+        {
+          "value": "orange",
+          "name": "Arancione"
+        },
+        {
+          "value": "jaune",
+          "name": "Giallo"
+        },
+        {
+          "value": "vert",
+          "name": "Verde"
+        },
+        {
+          "value": "cyan",
+          "name": "Ciano"
+        },
+        {
+          "value": "bleu",
+          "name": "Blu"
+        },
+        {
+          "value": "violet",
+          "name": "Viola"
+        },
+        {
+          "value": "rose",
+          "name": "Rosa"
+        },
+        {
+          "value": "blanc",
+          "name": "Bianco"
+        },
+        {
+          "value": "gris",
+          "name": "Grigio"
+        },
+        {
+          "value": "noir",
+          "name": "Nero"
+        }
+      ],
+      "section": "Colori",
+      "description": "Automatico: grigio chiaro. Con il pack «Alto contrasto: muri e bordi». Cambia al prossimo caricamento di un livello."
+    },
+    {
+      "key": "couleur_sols",
+      "name": "Colore dei pavimenti",
+      "type": "choice",
+      "default": "auto",
+      "choices": [
+        {
+          "value": "auto",
+          "name": "Automatico"
+        },
+        {
+          "value": "rouge",
+          "name": "Rosso"
+        },
+        {
+          "value": "orange",
+          "name": "Arancione"
+        },
+        {
+          "value": "jaune",
+          "name": "Giallo"
+        },
+        {
+          "value": "vert",
+          "name": "Verde"
+        },
+        {
+          "value": "cyan",
+          "name": "Ciano"
+        },
+        {
+          "value": "bleu",
+          "name": "Blu"
+        },
+        {
+          "value": "violet",
+          "name": "Viola"
+        },
+        {
+          "value": "rose",
+          "name": "Rosa"
+        },
+        {
+          "value": "blanc",
+          "name": "Bianco"
+        },
+        {
+          "value": "gris",
+          "name": "Grigio"
+        },
+        {
+          "value": "noir",
+          "name": "Nero"
+        }
+      ],
+      "section": "Colori",
+      "description": "Automatico: grigio scuro. Con il pack «Alto contrasto: muri e bordi». Cambia al prossimo caricamento di un livello."
+    },
+    {
+      "key": "couleur_vegetation",
+      "name": "Colore di piante e piccoli elementi",
+      "type": "choice",
+      "default": "auto",
+      "choices": [
+        {
+          "value": "auto",
+          "name": "Automatico"
+        },
+        {
+          "value": "rouge",
+          "name": "Rosso"
+        },
+        {
+          "value": "orange",
+          "name": "Arancione"
+        },
+        {
+          "value": "jaune",
+          "name": "Giallo"
+        },
+        {
+          "value": "vert",
+          "name": "Verde"
+        },
+        {
+          "value": "cyan",
+          "name": "Ciano"
+        },
+        {
+          "value": "bleu",
+          "name": "Blu"
+        },
+        {
+          "value": "violet",
+          "name": "Viola"
+        },
+        {
+          "value": "rose",
+          "name": "Rosa"
+        },
+        {
+          "value": "blanc",
+          "name": "Bianco"
+        },
+        {
+          "value": "gris",
+          "name": "Grigio"
+        },
+        {
+          "value": "noir",
+          "name": "Nero"
+        }
+      ],
+      "section": "Colori",
+      "description": "Anche ringhiere e recinzioni. Automatico: grigio. Con il pack «Alto contrasto: muri e bordi». Cambia al prossimo caricamento di un livello."
+    },
+    {
+      "key": "couleur_bords",
+      "name": "Colore dei bordi",
+      "type": "choice",
+      "default": "auto",
+      "choices": [
+        {
+          "value": "auto",
+          "name": "Automatico"
+        },
+        {
+          "value": "rouge",
+          "name": "Rosso"
+        },
+        {
+          "value": "orange",
+          "name": "Arancione"
+        },
+        {
+          "value": "jaune",
+          "name": "Giallo"
+        },
+        {
+          "value": "vert",
+          "name": "Verde"
+        },
+        {
+          "value": "cyan",
+          "name": "Ciano"
+        },
+        {
+          "value": "bleu",
+          "name": "Blu"
+        },
+        {
+          "value": "violet",
+          "name": "Viola"
+        },
+        {
+          "value": "rose",
+          "name": "Rosa"
+        },
+        {
+          "value": "blanc",
+          "name": "Bianco"
+        },
+        {
+          "value": "gris",
+          "name": "Grigio"
+        },
+        {
+          "value": "noir",
+          "name": "Nero"
+        }
+      ],
+      "section": "Colori",
+      "description": "I bordi da cui si può cadere. Automatico: rosa. Con il pack «Alto contrasto: muri e bordi». Cambia al prossimo caricamento di un livello."
+    }
+  ]
+}
