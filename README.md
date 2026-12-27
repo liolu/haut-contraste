@@ -1,79 +1,77 @@
-# Haut contraste (Ratchet & Clank 1, 2 et 3, NTSC-U)
+# High contrast (Ratchet & Clank 1, 2 and 3, NTSC-U)
 
-Le mode haut contraste de Rayman Legends Retold : les ennemis, Ratchet et les objets en couleurs
-pleines sur un decor gris. Un seul mod pour les trois jeux ; il ne change que l'image. Il etait dans le mod
-*Accessibilite*, qui garde l'aide au jeu, les commandes, l'alerte et les sons.
+**English** | [Français](README.fr.md) | [Español](README.es.md) | [Deutsch](README.de.md) | [Italiano](README.it.md)
 
-![Les trois jeux](contraste/apercu-trois-jeux.png)
+The high contrast mode of Rayman Legends Retold, for [OpenRAC](https://github.com/OpenRAC/OpenRAC): enemies, Ratchet
+and objects in solid colours over grey scenery. One mod for the three games; it only changes the picture.
 
-*In English: high contrast mode for Ratchet & Clank 1, 2 and 3 on OpenRAC. Enemies, Ratchet and objects in solid
-colours over grey scenery, one colour per kind of thing, with a 3D viewer in the launcher. In English, French, Spanish,
-German and Italian. NTSC-U discs only.*
+![The three games](contraste/apercu-trois-jeux.png)
 
-## Installer
-Lanceur OpenRAC, onglet **Mods** : coller l'adresse de ce depot (*Add from a link*), ou ajouter le `.zip` d'une version.
-Les packs gris et "murs et bords" contiennent des donnees du jeu : ils ne sont pas dans le depot ni dans les versions.
-Chacun les fait a partir de son disque (voir *Construire*). Sans eux, le mod marche avec *Brouillard clair* ou *sombre*,
-et le visualiseur montre tout sauf les bandes des bords.
+## Install
+In the OpenRAC launcher, **Mods** tab: paste this repository's address (*Add a mod*, then *Find*), or add the `.zip` of a
+[release](https://github.com/liolu/haut-contraste/releases).
 
-## Utiliser
-1. Au lanceur, activer le mod et regler **Haut contraste** sur *Avec le pack gris*.
-2. Dans les packs du jeu, activer **un seul** des deux couples, le pack "murs et bords" apres le gris :
-   - *decor gris sombre* + *murs et bords sombre* (murs clairs, sols fonces) ;
-   - *decor gris clair* + *murs et bords clair* (murs fonces, sols clairs).
+The grey and "walls and edges" packs hold data from the game, so they are neither in this repository nor in the
+releases: everyone makes them from their own disc (see *Build*). Without them, the mod works with the light or dark fog,
+and the viewer shows everything but the edge strips.
 
-Sans pack : *Brouillard clair* ou *sombre*, moins bien. Sans haut contraste, les ennemis, Ratchet et
-les objets peuvent aussi etre entoures d'un contour lumineux.
+## Use
+1. In the launcher, turn the mod on and set **High contrast** to *With the grey scenery pack*.
+2. In the game's packs, turn on **one** of these two pairs, the "walls and edges" pack after the grey one:
+   - *grey scenery (dark)* + *walls and edges (dark)*: light walls, dark floors;
+   - *grey scenery (light)* + *walls and edges (light)*: dark walls, light floors.
 
-En jeu : menu pause > Options > Haut contraste. Le port n'y a que deux places pour tous les mods : dans
-Ratchet 2 avec le mod Accessibilite, l'entree est au menu principal, sous Options.
-Dans Ratchet 3, le port ne montre pas encore les pages des mods : regler au lanceur.
+Without a pack, choose *light fog* or *dark fog*; it is not as good. With high contrast off, enemies, Ratchet and
+objects can still get a glowing outline.
 
-## Couleurs
-Une par sorte de chose : ennemis, Ratchet, boulons, boulon special (or, platine ou titane), caisses,
-nanotech, munitions, caisses explosives, allies (Ratchet 3 : les rangers et le vaisseau de Quark, en cyan) ; et avec le pack "murs et bords" : murs, sols, plantes, bords.
-A choisir au lanceur, en jeu (Ratchet 1 et 2), ou dans le visualiseur 3D (bouton "Open" de la page du mod), qui montre
-les niveaux, modeles et textures du jeu choisi. Les couleurs du visualiseur valent pour les trois jeux ; un
-reglage du lanceur ou du menu passe avant. Les objets changent tout de suite, le decor au prochain
-chargement de niveau.
+In game: pause menu > Options > High contrast. OpenRAC has only two places there for all mods: in Ratchet 2 with the
+*Accessibilité* mod, the entry is in the main menu, under Options. In Ratchet 3, OpenRAC does not show mods' pages yet:
+use the launcher.
 
-## Langues
-Francais, anglais, espagnol, allemand, italien : reglage **Langue / Language** du mod, ou liste en haut du
-visualiseur (qui vaut pour les trois jeux tant que le reglage est sur Automatique ; sinon, la langue de Windows).
-Le lanceur n'a pas de traduction des mods : au demarrage du jeu, le mod reecrit sa fiche et celles de ses packs
-dans la langue choisie, et le lanceur les montre ensuite.
-Tous les textes sont dans `langues/textes.py` ; `python langues/make_langues.py` (lance par `build.ps1`) refait
-le reste et s'arrete s'il manque une traduction.
+## Colours
+One for each kind of thing: enemies, Ratchet, bolts, special bolt (gold, platinum or titanium), crates, nanotech, ammo,
+explosive crates, allies (Ratchet 3: the rangers and Quark's ship, in cyan); and with the "walls and edges" pack: walls,
+floors, plants, edges.
 
-## Limites
-- Disques NTSC-U seulement. Le multijoueur d'Up Your Arsenal n'a pas les couleurs du mod.
-- L'eau, les effets, les personnages amis et les objets mobiles (plateformes, portes) gardent leurs couleurs.
-- Ratchet 1 et 3 : ennemis reconnus par une liste de classes (`src/jeux.inc`). Un ennemi reste sans
-  couleur, ou un ami est rouge ? Ajouter ou retirer son numero.
-- Les bords ne marquent pas les plateformes mobiles, et marquent mal les niveaux spheriques.
+Choose them in the launcher, in game (Ratchet 1 and 2), or in the 3D viewer (the **Open** button on the mod's page),
+which shows the levels, models and textures of the game you picked. The viewer's colours apply to the three games; a
+setting made in the launcher or the menu comes first. Objects change at once, the scenery at the next level load.
 
-## Construire
-- Windows : `powershell -ExecutionPolicy Bypass -File build.ps1` prend le SDK de `sdk.lock`, compile et installe
-  dans les trois jeux.
-- Ailleurs : les commandes en haut de `CMakeLists.txt`.
-- Packs (`contraste/`, niveaux extraits par le lanceur) :
-  `python make_pack.py rac1|rac2|rac3 sombre|clair`, puis
-  `python make_bords.py rac1 sombre|clair rose murs` ; resultat dans `contraste/dist/`.
-- Donnees du visualiseur : `python make_ui.py [jeu]`, apres `jeux.inc` ou les bords (`ui/<jeu>/bords`, hors du depot).
-  Les noms d'ennemis de Ratchet 1 viennent d'un depot OpenRAC voisin (`../../OpenRAC`).
-- Essais : `HC_TEST=1` met au journal les classes ennemies et le brouillard lu ; `HC_COULEURS=fichier`
-  remplace les couleurs du visualiseur ; `HC_NIVEAUX=dossier` donne les niveaux d'origine quand les
-  packs sont empiles ailleurs.
+![The viewer](contraste/apercu-visualiseur.png)
 
-Comment : `murs.py` nomme les materiaux `acc_<sorte>@<gain>` ; au chargement, le mod ecrit la couleur x le
-gain dans leur `baseColorFactor` (dans `mods/ntsc`, jamais dans le pack d'origine), et y pose un ciel gris
-(`sky.glb`, qu'un pack n'a pas le droit de contenir). Le brouillard du niveau est rendu gris a l'image.
+## Languages
+English, French, Spanish, German and Italian: the mod's **Language** setting, or the list at the top of the viewer. On
+*Automatic*, the mod follows the viewer, then Windows. The launcher shows the new language once the game has been started
+with the mod on.
 
-## Publier une version
-Monter `version` dans `openrac-mod.json`, relancer `langues/make_langues.py`, puis pousser un tag `v<version>` : le
-workflow du SDK (`.github/workflows/build.yml`) construit le mod pour chaque systeme et publie les `.zip` et
-`SHA256SUMS` que le lanceur installe. Regles : [docs/port/MODS.md](https://github.com/OpenRAC/OpenRAC/blob/master/docs/port/MODS.md),
-section 10.
+## Limits
+- NTSC-U discs only. Up Your Arsenal's multiplayer does not get the mod's colours.
+- Water, effects, friendly characters and moving objects (platforms, doors) keep their colours.
+- Ratchet 1 and 3: enemies are known by a list of classes (`src/jeux.inc`). An enemy stays uncoloured, or a friend is
+  red? Add or remove its number.
+- Edges are not marked on moving platforms, and are poorly marked on spherical levels.
+
+## Build
+- Windows: `powershell -ExecutionPolicy Bypass -File build.ps1` fetches the SDK pinned in `sdk.lock`, builds, and installs
+  in the three games.
+- Elsewhere: the commands at the top of `CMakeLists.txt`.
+- Packs (in `contraste/`, from the levels the launcher extracted): `python make_pack.py rac1|rac2|rac3 sombre|clair`
+  (dark or light), then `python make_bords.py rac1|rac2|rac3 sombre|clair rose murs`; the result is in `contraste/dist/`.
+- Viewer data: `python make_ui.py [game]`, after a change to `jeux.inc` or the edges (`ui/<game>/bords`, not in the
+  repository). Ratchet 1's enemy names come from an OpenRAC checkout next to this one (`../../OpenRAC`).
+- Texts: all in `langues/textes.py`; `python langues/make_langues.py` (run by `build.ps1`) makes the rest and stops if a
+  translation is missing.
+- Tests: `HC_TEST=1` logs the enemy classes and the fog; `HC_COULEURS=file` replaces the viewer's colours;
+  `HC_NIVEAUX=folder` gives the original levels when the packs are stacked elsewhere.
+
+How it works: `murs.py` names the materials `acc_<kind>@<gain>`; on load, the mod writes the colour times the gain in
+their `baseColorFactor` (in `mods/ntsc`, never in the original pack), and adds a grey sky (`sky.glb`, which a pack may
+not hold). The level's fog is made grey every frame.
+
+## Release
+Raise `version` in `openrac-mod.json`, run `langues/make_langues.py`, commit, then push a tag `v<version>`: the workflow
+builds the mod for every system and publishes the `.zip` files the launcher installs. Rules:
+[docs/port/MODS.md](https://github.com/OpenRAC/OpenRAC/blob/master/docs/port/MODS.md), section 10.
 
 ## Licence
-GPL-3.0-or-later. Aucun fichier du jeu n'est dans ce depot.
+[GPL-3.0-or-later](LICENSE). This repository holds no game files.
